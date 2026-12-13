@@ -167,3 +167,32 @@ Code (`build_pdfs.sh` and every `*.py` and `*.sh` file): MIT, see [`LICENSE`](LI
 
 Xiaoxiao Zhouyi, School of Engineering Mathematics and Technology, University of Bristol, UK.
 zhouyixiaoxiao@gmail.com
+
+## Common questions
+
+### What does this repository provide?
+It provides the research materials described above, including the documented source, records, and reproduction or verification entry points that are present in this repository.
+
+### How do I reproduce the results?
+Start with the repository-specific commands in the README. Run the listed environment setup first, then the named reproduction, test, or report-generation command.
+
+### Which claims are supported?
+Only results recorded in the README, papers, data records, tests, and certificates in this repository are in scope.
+
+## Related projects and author
+
+- Research portfolio: https://zhouyixiaoxiao.com/research/
+- Author: https://zhouyixiaoxiao.com/
+- GitHub: https://github.com/zhouyi-xiaoxiao
+
+### BibTeX
+
+```bibtex
+@software{zhouyi_pinn_diffusion_wave_laplace,
+  author = {Zhouyi, Xiaoxiao},
+  title = {PINNs and the Deep Ritz method for diffusion, wave and Laplace problems},
+  year = {2026},
+  url = {https://github.com/zhouyi-xiaoxiao/pinn-diffusion-wave-laplace}
+}
+```
+

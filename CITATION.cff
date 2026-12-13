@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this research repository, please cite it."
+title: "PINNs and the Deep Ritz method for diffusion, wave and Laplace problems"
+type: software
+authors:
+  - family-names: Zhouyi
+    given-names: Xiaoxiao
+    affiliation: University of Bristol
+    website: https://zhouyixiaoxiao.com/
+repository-code: "https://github.com/zhouyi-xiaoxiao/pinn-diffusion-wave-laplace"
+url: "https://github.com/zhouyi-xiaoxiao/pinn-diffusion-wave-laplace"
+license: "MIT and CC-BY-4.0"
+keywords:
+  - physics-informed-neural-networks
+  - deep-ritz
+  - diffusion-equation
+  - wave-equation
+  - laplace-equation
+  - poisson-equation
+  - numerical-analysis
+  - reproducible-benchmark
+  - pytorch
+abstract: "Reproducible benchmark of physics-informed neural networks and Deep Ritz methods on diffusion, wave, Laplace, and Poisson problems."
