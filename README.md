@@ -11,6 +11,8 @@ Science and Technology. [How to cite it](#how-to-cite).
 
 Xiaoxiao Zhouyi · [zhouyixiaoxiao.com](https://zhouyixiaoxiao.com/research/)
 
+> **Reproduction scope (checked 2026-12-13).** The 88 original trained weight files are omitted from the archive. Stored figures and tables document the benchmark run; the included scripts can retrain the networks.
+
 ## In short
 
 - In all 175 seed-paired comparisons, finishing training with L-BFGS lowered the error. The geometric-mean error fell by a factor of about 14 on the heat problem and 23 on the two-dimensional Laplace problem.
