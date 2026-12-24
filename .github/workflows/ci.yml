@@ -1,0 +1,40 @@
+# Compares the headline numbers with the stored results and compiles every script. Nothing is trained.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 1 * *"   # once a month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Headline numbers (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Headline numbers against the stored results (standard library only)
+        run: python code/check_headline_numbers.py
+      - name: Syntax of every Python script
+        run: python -m compileall -q .
+      - name: Syntax of every shell script
+        run: git ls-files -z '*.sh' | xargs -0 -n1 bash -n
