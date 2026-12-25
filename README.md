@@ -115,16 +115,44 @@ assembled in the text, checked against them by one. Each quantitative statement 
 accompanied by a comment `% src: <path>` that names the file in this repository from which the number comes.
 [`reproduce.md`](reproduce.md) gives the command for every table and figure and for re-running the training.
 
+### Check the numbers
+
+This needs Python and no packages. It takes a few seconds and trains nothing. Use Python 3.12 or newer, which the
+packages for the tables and figures below need.
+
+```sh
+git clone https://github.com/zhouyi-xiaoxiao/pinn-diffusion-wave-laplace.git
+cd pinn-diffusion-wave-laplace
+python3 -m venv .venv && source .venv/bin/activate     # python3: 3.12 or newer
+python code/check_headline_numbers.py
+```
+
+The script compares the headline numbers with the stored results; its last line is
+`ALL HEADLINE CHECKS PASSED` and the exit code is 0 only if every check passes.
+
+### Regenerate tables and figures
+
+The other scripts need the packages of `requirements.txt` (NumPy, SciPy, PyTorch, Matplotlib, SymPy, mpmath).
+The versions listed there are lower limits and need Python 3.12 or newer. The results were produced with
+Python 3.14; [`reproduce.md`](reproduce.md) gives the exact versions and the commands.
+
 ```sh
 python -m pip install -r requirements.txt
-# Checks the headline numbers against the stored results.
-python code/check_headline_numbers.py
-# Builds main.pdf (copied to paper.pdf) and supplement.pdf.
+```
+
+### Rebuild the PDFs
+
+This is a separate step and not needed to check the numbers. It needs a TeX distribution with `pdflatex`,
+`bibtex` and the LaTeX packages the sources load, all on the `PATH` (TeX Live 2025 was used), and it overwrites
+`paper.pdf` and `supplement.pdf`.
+
+```sh
 sh build_pdfs.sh
 ```
 
-The check takes a few seconds and trains nothing. The results were produced with Python 3.14;
-`requirements.txt` lists the package versions used. Trained-network files from the original studies are not included, including those
+### Trained networks
+
+Trained-network files from the original studies are not included, including those
 of the pre-registered evaluation of Section 6.7, whose SHA-256 hashes are in
 `research_highdim_bound/results/inventory.json`; the training scripts retrain them.
 
